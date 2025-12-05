@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Chat Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+
+</head>
+
+<body>
+    <input type="hidden" id="userId" value="{{ g.user.id }}">
+    
+    <div id="mySidenav" class="sidenav">
+        <span id="closebtn" class="closebtn" onclick="closeNav()">&#9776;
+            <span class="tooltip-text">Close Sidebar</span>
+        </span>
+        <button class="new-chat">New chat  + </button>
+        <div id="conversation-list-root"></div>
+    </div>
+
+    <div id="main-area">
+        <div class="top-bar">
+            <span id="side-bar-button" onclick="openNav()">&#9776; 
+                <span class="tooltip-text">Open Sidebar</span>
+            </span> 
+            
+            <div class="right-controls">
+                <p>Agent : </p>
+                <select class="dropdown" id="categoryDropdown">
+                    <option value="Science">Science</option>
+                    <option value="Apologetic">Apologetic</option>
+                    <option value="Ethic">Ethic</option>
+                    <option value="Marriage">Marriage</option>
+                </select>
+
+                <div class="setting-dropdown">
+                    <button class="profile-icon" onclick="settingPanel()"></button>
+                    <div id="setting-content-Dropdown" class="dropdown-content">
+                        <a href="javascript:void(0)" onclick="openSettingsPanel()"><i class="fa fa-gear"></i> Settings</a>
+                        <hr class="solid" style="border-top:1px solid #bbb ;">
+                        <a href="{{url_for('auth.logout')}}"><i class="fa fa-sign-out"></i> Logout</a>
+                    </div>
+                </div>
+
+                <div id="settingsPanel" class="settings-panel">
+                    <div class="settings-content">
+                        <span class="close" onclick="closeSettingsPanel()">&times;</span>
+                        <h2>Settings</h2>
+                        <hr class="solid" >
+                        <div class="form-group">
+                            <label for="theme">Theme</label>
+                            <select id="theme">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="language">Language</label>
+                            <select id="language">
+                                <option value="english">English</option>
+                                <option value="chinese">Chinese</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="topic">Topic used</label>
+                            <select id="topic">
+                                <option value="Science">Science</option>
+                                <option value="Apologetic">Apologetic</option>
+                                <option value="Ethic">Ethic</option>
+                                <option value="Marriage">Marriage</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="delete-button">Delete all chat</label>
+                            <button class="delete-button" onclick="deleteAllChats()">Delete All</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="logout-button">Log out from this device</label>
+                            <a href="{{url_for('auth.logout')}}" class="logout-button">Logout</a>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="hidden" id="updateCategoryUrl" value="{{ url_for('chat.update_category') }}">
+                
+            </div>
+        </div>
+        
+        <div id="deleteConfirmModal" class="modal">
+            <div class="modal-content">
+                <h3>Confirm Delete</h3>
+                <p>Are you sure you want to delete all chats? This action cannot be undone.</p>
+                <div class="modal-buttons">
+                    <button id="cancelDelete" class="modal-button cancel">Cancel</button>
+                    <button id="confirmDelete" class="modal-button delete">Delete All</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="deleteOneListConfirm" class="delete-confirm">
+            <div class="delete-confirm-content">
+                <h3>Confirm Delete</h3>
+                <p>Are you sure you want to delete <b>this</b> chats? This action cannot be undone.</p>
+                <div class="delete-confirm-buttons">
+                    <button id="delete-confirm-cancelDelete" class="delete-confirm-button cancel">Cancel</button>
+                    <button id="delete-confirm-confirmDelete" class="delete-confirm-button delete">Delete</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="initial-layout" class="initial-layout">
+            <div class="chat-placeholder">
+                <div class="page-icon" aria-label="Page Icon"></div>
+                <p>Welcome Back</p>
+                <span class="username">{{ g.user['username'] }}</span>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="initialUserInput" placeholder="Type your question here...">
+                <button id="initial-sendButton">➤</button>
+            </div>
+        </div>
+
+        <div id="chat-layout" class="chat-layout">
+            <div class="chat-container">
+                <div class="messages" id="messages"></div>
+                <div class="chat-input">
+                    <input type="text" id="chatUserInput" placeholder="Type your question here...">
+                    <button id="sendButton">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main_page_UI_function.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/conversation_list.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const conversationList = new ConversationList();
+            syncTopicDropdowns();
+            initializeCategoryPermissions();
+        });
+    </script>
+
+</body>
+</html>

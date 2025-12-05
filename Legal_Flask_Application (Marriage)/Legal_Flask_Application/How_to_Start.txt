@@ -1,0 +1,25 @@
+1. Open MySQL Workbench 
+2. Create a new schema call 'flask_application'.
+3. Copy the query inside schema.sql and run it in MySQL Workbench
+4. Create a new schema with any name you want for store your document database.
+5. Create table and insert dataset.
+6. After that, go back to visual studio code
+7. Download the dependencies inside Setup.bat 
+8. Go to app_config.json
+9. In mysql part, for password section, change to your own password.
+10. In mysql_database part, replace the scheman name and table name.
+11. In processed_pkl_file part, replace the pkl file path.
+12. In file_name part, replace the document stored path.
+13. Finally, you can run your application by enter the command below.
+
+--------------------------------------------
+For Coding Debug (Reloadable)               |
+--------------------------------------------
+flask --app application run --debug         |
+--------------------------------------------
+
+--------------------------------------------
+For running application                     |
+--------------------------------------------
+flask --app application run                 |
+--------------------------------------------

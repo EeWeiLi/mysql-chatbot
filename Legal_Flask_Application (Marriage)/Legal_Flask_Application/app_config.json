@@ -1,0 +1,33 @@
+{
+    "llm_models": {
+        "default": "llama3.1:latest",
+        "temperature": 0.2,
+        "k_value": 5
+    },
+    "mysql": {
+        "user": "root",
+        "host": "localhost",
+        "port": "3306",
+        "password": "admin"
+    },
+    "mysql_database": {
+        "schema": "flask_application",
+        "Science_table": "rag",
+        "Apologetic_table": "rag",
+        "Ethic_table": "eti",
+        "Marriage_table": "mar",
+        "New_table": "new"
+    },
+    "processed_pkl_file": {
+        "Science_pkl_file": "C:/Users/user/Desktop/FEBC-AI/Legal_Flask_Application (Marriage)/Legal_Flask_Application/PKL_File/legal.pkl",
+        "Apologetic_pkl_file": "C:/Users/user/Desktop/FEBC-AI/Legal_Flask_Application (Marriage)/Legal_Flask_Application/PKL_File/legal.pkl",
+        "Ethic_pkl_file": "C:/Users/user/Desktop/FEBC-AI/Legal_Flask_Application (Marriage)/Legal_Flask_Application/PKL_File/ethicNew.pkl",
+        "Marriage_pkl_file": "C:/Users/user/Desktop/FEBC-AI/Legal_Flask_Application (Marriage)/Legal_Flask_Application/PKL_File/MarriagePKL.pkl"
+    },
+    "file_name": {
+        "Science_file_read": "C:/Users/user/Downloads/127 (5 pages)",
+        "Apologetic_file_read": "C:/Users/user/Downloads/127 (5 pages)",
+        "Ethic_file_read": "C:/Users/user/Desktop/FEBC-AI/Legal_Flask_Application (Marriage)/Legal_Flask_Application/application/Document/Ethic/TXT/En",
+        "Marriage_file_read": "C:/Users/user/Desktop/FEBC-AI/Legal_Flask_Application (Marriage)/Legal_Flask_Application/application/Document/Marriage/drive-download-20250322-Marriage/TXT"
+    }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .container img {
+            width: 50px;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #218838;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .forgot-password {
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        .register {
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .flash-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="data:image/png;base64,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" alt="User Icon">
+        <h2>Welcome Back</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- <form action="/login" method="post"> -->
+        <form method="post">
+            <!-- <input type="email" name="username" placeholder="Enter Email" required> -->
+            <input type="email" name="email" placeholder="Enter Email" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <div class="forgot-password">
+                <a href="{{url_for('auth.forgot_password')}}">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn">Sign In</button>
+        </form>
+        <div class="register">
+            New user? <a href="{{url_for('auth.register')}}">Sign Up</a>
+        </div>
+    </div>
+</body>
+</html>
